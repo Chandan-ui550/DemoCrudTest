@@ -50,4 +50,10 @@ public class EmployeeController {
                 .map(emp -> new EmployeeDTO(emp.getId(), emp.getName()))
                 .collect(Collectors.toList());
     }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Employee> deleteEmployee(@PathVariable Long id) {
+        Employee deletedEmployee = employeeService.deleteEmployee(id);
+        return new ResponseEntity<>(deletedEmployee, HttpStatus.OK);
+    }
 }
