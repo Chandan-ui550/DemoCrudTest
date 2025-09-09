@@ -25,11 +25,23 @@ public class EmployeeController {
         return new ResponseEntity<>(createdEmployee, HttpStatus.CREATED);
     }
 
+    @PutMapping("/{id}")
+    public ResponseEntity<?> updateEmployee(@PathVariable Long id, @RequestBody Employee employee) {
+        Employee updatedEmployee = employeeService.updateEmployee(id, employee);
+        if (updatedEmployee == null) {
+            return new ResponseEntity<>("Employee not found", HttpStatus.NOT_FOUND);
+        }
+        return new ResponseEntity<>(updatedEmployee, HttpStatus.OK);
+    }
+
+
+
 
     @GetMapping("/{id}")
     public ResponseEntity<Employee> getEmployeeById(@PathVariable Long id){
         return ResponseEntity.ok(employeeService.getEmployeeById(id));
     }
+
 
     @GetMapping("/sorted-by-age")
     public List<EmployeeDTO> getEmployeesSortedByAge() {
